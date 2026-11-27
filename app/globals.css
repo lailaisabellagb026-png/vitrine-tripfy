@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Paleta tirada do próprio app:
+  ink = fundo das telas (#0B1014), então os prints se fundem com a página.
+  violet = chips e marcadores do mapa. neon = o tubo de luz do logo.
+*/
+@theme {
+  --color-ink: #0b1014;
+  --color-night: #12171c;
+  --color-graphite: #1c1c1e;
+  --color-line: #262b31;
+  --color-mist: #f5f3fa;
+  --color-dim: #9a97a6;
+  --color-violet: #9a4de0;
+  --color-violet-deep: #6f33c6;
+  --color-neon: #e6d7ff;
+  --color-paper: #efebf5;
+  --color-paper-ink: #17121f;
+  --color-open: #34c759;
+
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-mist);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Etiqueta em mono, no espírito de cartão de embarque */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Brilho de tubo neon, usado só no logo e em um detalhe do hero */
+.neon-text {
+  color: var(--color-neon);
+  text-shadow:
+    0 0 6px rgb(230 215 255 / 0.55),
+    0 0 22px rgb(154 77 224 / 0.55),
+    0 0 48px rgb(154 77 224 / 0.35);
+}
+
+/* Órbita: um ponto de luz que percorre o anel, passando atrás e na frente do pin */
+@keyframes orbit-back {
+  0% { stroke-dashoffset: 12; }
+  50%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes orbit-front {
+  0%, 50% { stroke-dashoffset: 12; }
+  100% { stroke-dashoffset: -100; }
+}
+@keyframes pin-breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.orbit-back { animation: orbit-back 5s linear infinite; }
+.orbit-front { animation: orbit-front 5s linear infinite; }
+.pin-breathe { animation: pin-breathe 5s ease-in-out infinite; }
+.float { animation: float 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orbit-back, .orbit-front, .pin-breathe, .float { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
